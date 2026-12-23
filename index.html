@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317181a'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23ffd445'/%3E%3Cpath d='M32 32V12M32 32 15 42M32 32l17 10M22 15c-3 9 0 15 10 17M50 24c-9-2-15 1-18 8M30 52c6-7 7-13 2-20' fill='none' stroke='%2317181a' stroke-width='2.5'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{const t=localStorage.getItem("fh2-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#151618);--soft:light-dark(#f4f5f7,#202226);--ink:light-dark(#17181a,#f2f3f5);--mute:light-dark(#5a5f67,#b1b6be);--rule:light-dark(#dcdfe4,#373a40);--blue:#1d4fc4;--link:light-dark(#1d4fc4,#a3bfff);--red:light-dark(#b81e30,#ff9aa5);--green:light-dark(#0b7a5c,#4cc7a2);--sun:#ffd445}
@@ -33,18 +34,22 @@ summary{cursor:pointer;color:var(--link);font-weight:600;min-height:40px;display
 
 <style>
 .top{background:#17181a;color:#fff}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding-block:10px}
-.bar h1{font-size:20px;flex:1 1 170px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding-block:10px}
+.bar h1{font-size:20px;flex:1 1 auto;white-space:nowrap}
 .bar nav{display:flex;gap:2px}
-.bar nav button{background:none;border:0;color:#d3d6db;min-height:44px;padding:0 14px}
+.bar nav button{background:none;border:0;color:#d3d6db;min-height:44px;padding:0 11px}
 .bar nav button[aria-current=page]{background:#fff;color:#17181a}
 #saved{font-size:14px;color:#b1b6be;background:none;border:0;padding:0;min-height:32px;font-weight:500}
+#theme{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 13px;background:none;border-color:#4a4e55;color:#fff;font-size:15px}
+#theme:hover{background:#2a2d32}#theme .sun,#theme .moon{display:none}#theme[data-to=light] .sun,#theme[data-to=dark] .moon{display:inline}
+.top :focus-visible{outline-color:#ffd445}
 #saved.err{color:#231c00;background:var(--sun);padding:0 12px;font-weight:700}
-@media(max-width:600px){.bar nav{order:3;flex:1 0 100%}.bar nav button{flex:1;padding:0 6px}}
+@media(max-width:600px){.bar h1{flex-basis:0}#saved{order:2;flex:1 0 100%;text-align:start;min-height:24px}#theme{order:1;padding:0 11px}.bar nav{order:3;flex:1 0 100%}.bar nav button{flex:1;padding:0 6px}}
 </style>
 <header class="top"><div class="wrap bar">
   <h1>Dodge Street Spikers</h1>
   <button id="saved" type="button">Opening…</button>
+  <button id="theme" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></g><path class="moon" d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"/></svg><span></span></button>
   <nav aria-label="Pages"><button data-tab="game" aria-current="page">Games</button><button data-tab="players">Players</button><button data-tab="settings">Settings</button></nav>
 </div></header>
 
@@ -428,7 +433,7 @@ async function push(p){
 function badge(){
   const b=$('saved'),busy=Object.keys(fly).length;
   b.className=bad?'err':'';
-  b.textContent=mode==='wait'?'Opening…':bad?(mode==='db'?'Not saved yet. Tap to try again':'This browser can’t save. Copy a backup in Settings'):mode==='db'?(busy?'Saving…':'Saved online'):'Saved on this device only';
+  b.textContent=mode==='wait'?'Opening…':bad?(mode==='db'?'Not saved yet. Tap to try again':'This browser can’t save. Copy a backup in Settings'):mode==='db'?(busy?'Saving…':'Saved online'):'Saved on this device';
 }
 $('saved').onclick=()=>{if(bad&&mode==='db')Object.keys(queue).forEach(push)};
 function local(){
@@ -795,6 +800,13 @@ let arm=0;$('bPut').onclick=()=>{
   if(Date.now()-arm>6000){arm=Date.now();$('bPut').textContent='Tap again to add it to this list';setTimeout(()=>$('bPut').textContent='Restore this backup',6000);return}
   arm=0;$('bPut').textContent='Restore this backup';for(const k in o)save(k,o[k]);$('bText').value='';fillSettings();toast('Backup restored.');
 };
+
+/* ---------- dark and light mode: follows the device until someone chooses ---------- */
+const sys=matchMedia('(prefers-color-scheme:dark)'),root=document.documentElement;
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':sys.matches;
+function theme(){const to=isDark()?'light':'dark',b=$('theme');b.dataset.to=to;b.lastElementChild.textContent=to==='light'?'Light mode':'Dark mode';b.setAttribute('aria-label','Switch to '+to+' mode')}
+$('theme').onclick=()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('fh2-theme',t)}catch{}theme()};
+sys.addEventListener('change',theme);theme();
 
 /* ---------- start ---------- */
 document.querySelector('nav').onclick=e=>{const t=e.target.dataset.tab;if(!t)return;tab=t;if(ready)fillSettings();draw();snap();scrollTo(0,0)};
