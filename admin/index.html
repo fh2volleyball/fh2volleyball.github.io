@@ -737,7 +737,7 @@ async function drop(b,k,i){
 
 /* ---------- message for the group chat ---------- */
 const joinLink=()=>new URL('../join',location.href).href;
-const message=(g,s)=>`Volleyball on ${full(g.date)}, ${hr(startH(g))} to ${hr(g.end)}${s.place?', '+s.place:''}.${s.fee?` ₱${s.fee} each.`:''}\nTap the link, find your name, then tap your time:\n${joinLink()}`;
+const message=(g,s)=>`Volleyball on ${full(g.date)}, ${hr(startH(g))} to ${hr(g.end)}${s.place?', '+s.place.replace(/[.\s]+$/,''):''}.${s.fee?` ₱${s.fee} each.`:''}\nTap the link, find your name, then tap your time:\n${joinLink()}`;
 async function copy(b,text){const old=b._t??=b.textContent;try{await navigator.clipboard.writeText(text);b.textContent='Copied. Now paste it in the GC'}catch{b.textContent='Couldn’t copy. Select the text above'}setTimeout(()=>b.textContent=old,3500)}
 $('msgC').onclick=e=>copy(e.target,$('msg').textContent);$('linkC').onclick=e=>copy(e.target,joinLink());
 
