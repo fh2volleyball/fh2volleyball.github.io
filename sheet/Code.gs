@@ -114,9 +114,9 @@ const ACTIONS = {
   /** Game days with videos or photos, events and jerseys. */
   gallery: () => {
     const cache = CacheService.getScriptCache();
-    if (!cache.get('videos')) { // look for new videos at most every 3 hours
-      cache.put('videos', '1', 10800);
-      try { newVideos_(); } catch (err) { console.error(err); }
+    if (!cache.get('videos')) { // look for new videos about once an hour, or sooner if YouTube didn't answer
+      cache.put('videos', '1', 600);
+      try { if (newVideos_()) cache.put('videos', '1', 3600); } catch (err) { console.error(err); }
     }
     const key = 'gallery-' + tab_('Data').getRange(1, 2).getValue();
     let text = cache.get(key);
@@ -305,10 +305,12 @@ function gallery_(st) {
 }
 
 /* Reads the newest 100 videos from the playlist page. The game day comes from the title,
-   like "December 18, 2026 | Part 11". The first time, it also adds the older ones listed below. */
+   like "December 18, 2026 | Part 11". The first time, it also adds the older ones listed below.
+   Returns how many videos YouTube listed. */
 function newVideos_() {
-  if (!PLAYLIST) return;
+  if (!PLAYLIST) return 0;
   const have = (read_().docs['club/videos'] || {}).v || {}, add = {};
+  let listed = 0;
   if (!Object.keys(have).length) {
     OLD_VIDEOS.trim().split('\n').forEach(line => {
       const w = line.trim().split(' ');
@@ -316,12 +318,24 @@ function newVideos_() {
     });
   }
   try {
-    const page = UrlFetchApp.fetch('https://www.youtube.com/playlist?hl=en&list=' + PLAYLIST, { muteHttpExceptions: true, headers: { 'Accept-Language': 'en-US,en' } }).getContentText();
-    const find = /"playlistVideoRenderer":\{"videoId":"([\w-]{11})"[\s\S]*?"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"/g;
+    const page = playlistPage_(), find = /"playlistVideoRenderer":\{"videoId":"([\w-]{11})"[\s\S]*?"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"/g;
     let m;
-    while ((m = find.exec(page))) if (!has_(have, m[1])) add[m[1]] = videoDay_(JSON.parse('"' + m[2] + '"'));
+    while ((m = find.exec(page))) {
+      listed++;
+      const now = videoDay_(JSON.parse('"' + m[2] + '"')), old = add[m[1]] || have[m[1]];
+      if (!old) add[m[1]] = now;
+      else if (now.d && (old.d !== now.d || old.p !== now.p)) add[m[1]] = { d: now.d, p: now.p, t: null }; // the title was changed
+    }
   } catch (err) { console.error(err); } // YouTube not answering must never stop the page
   if (Object.keys(add).length) locked_(() => write_(read_(), { 'club/videos': { v: add } }));
+  return listed;
+}
+
+/* YouTube sends one of two formats. In the phone one, quotes are written as \x22. */
+function playlistPage_() {
+  const t = UrlFetchApp.fetch('https://www.youtube.com/playlist?app=desktop&hl=en&list=' + PLAYLIST, { muteHttpExceptions: true, headers: { 'Accept-Language': 'en-US,en' } }).getContentText();
+  if (t.indexOf('"playlistVideoRenderer"') >= 0) return t;
+  return t.replace(/\\(x[0-9a-fA-F]{2}|[^x])/g, (all, c) => c.length > 1 ? String.fromCharCode(parseInt(c.slice(1), 16)) : c);
 }
 
 function videoDay_(title) {
