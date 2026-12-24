@@ -9,6 +9,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{const t=localStorage.getItem("fh2-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch{}</script>
 <script src="../config.js"></script>
+<meta name="theme-color" content="#14171c">
+<link rel="manifest" href="admin.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light;--blue:#1f4fd8;--sun:#e6b93a;--bg:#f5f6f8;--card:#fff;--soft:#eceef2;--ink:#14171c;--mute:#5a6170;--rule:#dfe2e8;--link:#1f4fd8;--red:#b3342c;--green:#1b7354;--hero:#14171c;--c1:#b9bec6;--c2:#7ea2f5;--c3:#a9b1c0;--c4:#0000001f}
@@ -28,7 +31,8 @@ input[type=checkbox]{width:24px;min-height:24px;height:24px;accent-color:var(--b
 label{font-weight:600;font-size:16px}
 p{margin:0}.mute{color:var(--mute)}[hidden]{display:none!important}
 .wrap{max-width:800px;margin:0 auto;padding-inline:16px}
-summary{cursor:pointer;color:var(--link);font-weight:600;min-height:40px;display:inline-flex;align-items:center}
+button,a,summary,label{touch-action:manipulation}
+summary{cursor:pointer;color:var(--link);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -47,7 +51,8 @@ summary{cursor:pointer;color:var(--link);font-weight:600;min-height:40px;display
 #theme:hover{background:#2a2d32}#theme .sun,#theme .moon{display:none}#theme[data-to=light] .sun,#theme[data-to=dark] .moon{display:inline}
 .top :focus-visible{outline-color:#ffd445}
 #saved.err{color:#231c00;background:var(--sun);padding:0 12px;font-weight:700}
-@media(max-width:600px){.bar h1{flex-basis:0}#saved{order:2;flex:1 0 100%;text-align:start;min-height:24px}#theme{order:1;padding:0 11px}.bar nav{order:3;flex:1 0 100%}.bar nav button{flex:1;padding:0 6px}}
+#saved.err{min-height:44px!important}
+@media(max-width:600px){.bar h1{flex-basis:0}#theme span{display:none}#theme{border:0}.top{position:sticky;top:-58px;z-index:3}#saved{order:2;flex:1 0 100%;text-align:start;min-height:24px}#theme{order:1;padding:0 11px}.bar nav{order:3;flex:1 0 100%}.bar nav button{flex:1;padding:0 6px}}
 </style>
 <header class="top"><div class="wrap bar">
   <h1>Dodge Street Spikers</h1>
@@ -59,7 +64,7 @@ summary{cursor:pointer;color:var(--link);font-weight:600;min-height:40px;display
 <style>
 .calbar{display:flex;align-items:center;gap:6px;padding-top:20px}
 .calbar h2{font-size:19px;min-width:8.6em;text-align:center}
-.calbar button{flex:none;padding:0;width:42px;min-height:42px;font-size:20px;line-height:1;border-color:transparent;background:none}
+.calbar button{flex:none;padding:0;width:44px;min-height:44px;font-size:20px;line-height:1;border-color:transparent;background:none}
 .calbar button:hover{background:var(--soft)}
 .calbar .w{width:auto;padding:0 14px;font-size:16px;color:var(--link)}.calbar .r{margin-inline-start:auto}
 .days{list-style:none;margin:0;padding:12px 0 0;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:8px}
@@ -74,7 +79,7 @@ summary{cursor:pointer;color:var(--link);font-weight:600;min-height:40px;display
 .day:hover{border-color:var(--mute)}
 .day[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .day[aria-pressed=true] :is(i,b,span,svg){color:#fff}.day[aria-pressed=true] span::before{background:#fff}
-@media(max-width:480px){.days{gap:6px}.day{min-height:84px;padding:9px 2px}.day b{font-size:23px}.day i,.day span{font-size:13px}.day span::before{display:none}.day svg{right:4px;top:8px;width:12px}.calbar{gap:2px}.calbar h2{font-size:17px;min-width:0;flex:1}.calbar button{width:38px}.calbar .w{padding:0 10px}.calbar .w span{display:none}.calbar .r{margin:0}}
+@media(max-width:480px){.days{gap:6px}.day{min-height:84px;padding:9px 2px}.day b{font-size:23px}.day i,.day span{font-size:13px}.day span::before{display:none}.day svg{right:4px;top:8px;width:12px}.calbar{gap:2px}.calbar h2{font-size:17px;min-width:0;flex:1}.calbar button{width:44px}.calbar .w{padding:0 10px}.calbar .w span{display:none}.calbar .r{margin:0}}
 .hero{position:relative;overflow:hidden;background:var(--hero);color:#fff;border-radius:16px;margin-top:12px;padding:26px;display:grid;gap:20px;justify-items:start}
 .hero h2{font-size:clamp(29px,5.6vw,40px);line-height:1.1}.hero p{font-size:17px;color:#c3c8d1;margin-top:4px}
 .hero>div,.hero>button{position:relative;z-index:1}
@@ -87,7 +92,7 @@ summary{cursor:pointer;color:var(--link);font-weight:600;min-height:40px;display
 .stats:empty{display:none}
 .under{padding-block:6px 12px}
 #lForm{max-width:420px;margin:24px auto 0;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:24px;display:grid;gap:14px}#lForm h2{font-size:27px;margin:0}
-#lCode{font-size:22px;letter-spacing:.08em;margin-top:6px}#lErr{color:var(--red);font-weight:600;font-size:16px}#lErr:empty{display:none}#lForm a{color:var(--link);text-underline-offset:4px;justify-self:center;min-height:40px;display:inline-flex;align-items:center}
+#lCode{font-size:22px;letter-spacing:.08em;margin-top:6px}#lErr{color:var(--red);font-weight:600;font-size:16px}#lErr:empty{display:none}#lForm a{color:var(--link);text-underline-offset:4px;justify-self:center;min-height:44px;display:inline-flex;align-items:center}
 #payD{margin-bottom:12px!important}.btn{display:inline-flex;align-items:center;min-height:48px;border:1px solid var(--rule);background:var(--card);border-radius:10px;padding:0 18px;font-weight:600;color:inherit;text-decoration:none;justify-content:center}
 #v-gallery .club{margin-bottom:14px}.alb{display:grid;gap:12px}.ev{border-top:1px solid var(--rule);padding-block:14px 4px;margin-top:14px;display:grid;gap:10px}.ev>div:first-child{display:flex;align-items:center;gap:10px}.ev b{flex:1;font-size:18px;line-height:1.3}.ev b small{display:block;font-weight:400;font-size:15px;color:var(--mute)}
 .phs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.phs:empty{display:none}.phs li{position:relative;aspect-ratio:1;background:var(--soft);border-radius:10px;overflow:hidden}.phs img{width:100%;height:100%;object-fit:cover;display:block}
@@ -151,6 +156,7 @@ body.out nav,body.out #saved{display:none}
   .in small{display:block;font-weight:400;font-size:15px;color:var(--mute)}
   .in em{font:600 13px Figtree,sans-serif;background:var(--soft);color:var(--ink);border-radius:6px;padding:2px 7px;margin-inline-start:7px}
   .in .late{border-color:var(--sun);box-shadow:inset 0 0 0 1px var(--sun)}
+  @media(max-width:380px){.in .av{display:none}.in small{overflow-wrap:anywhere}}
   .in .x{border-color:transparent;background:none;color:var(--mute);width:44px;padding:0;font-size:18px}
   .one{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;max-width:460px}
   .tick{display:flex;gap:13px;align-items:center;min-height:52px;border-top:1px solid var(--c4);padding-block:7px;font-weight:600;line-height:1.3}
@@ -172,7 +178,7 @@ body.out nav,body.out #saved{display:none}
     <section class="step" id="st2"><i></i><div><h3 id="h2">Check the players</h3>
       <p id="nText"></p>
       <details id="listD" open><summary id="listS">Players</summary><p class="mute" id="listTip" style="font-size:16px;margin-bottom:10px">Tap a name to fix the position or level. Tap a time to change it.</p><ul class="in" id="list"></ul></details>
-      <div class="one" id="oneBox"><input id="one" placeholder="Add one more, like Allen 7PM" aria-label="Add one more player" autocomplete="off"><button id="oneB">Add</button></div>
+      <div class="one" id="oneBox"><input id="one" placeholder="Like Allen 7PM" aria-label="Add one more player" autocomplete="off"><button id="oneB">Add</button></div>
       <button id="newIn" class="link">Someone new? Add their name, position and level</button>
     </div></section>
     <section class="step" id="st3"><i></i><div><h3>Choose who stays together</h3>
