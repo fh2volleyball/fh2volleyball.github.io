@@ -10,10 +10,14 @@
 <meta property="og:image" content="https://fh2volleyball.github.io/preview.png">
 <meta property="og:url" content="https://fh2volleyball.github.io/gallery">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317181a'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23ffd445'/%3E%3Cpath d='M32 32V12M32 32 15 42M32 32l17 10M22 15c-3 9 0 15 10 17M50 24c-9-2-15 1-18 8M30 52c6-7 7-13 2-20' fill='none' stroke='%2317181a' stroke-width='2.5'/%3E%3C/svg%3E">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{const t=localStorage.getItem("fh2-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch{}</script>
 <script src="../config.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<meta name="theme-color" content="#14171c">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light;--blue:#1f4fd8;--sun:#e6b93a;--bg:#f5f6f8;--card:#fff;--soft:#eceef2;--ink:#14171c;--mute:#5a6170;--rule:#dfe2e8;--link:#1f4fd8;--red:#b3342c;--green:#1b7354;--hero:#14171c;--c1:#b9bec6;--c2:#7ea2f5}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1114;--card:#181b20;--soft:#22262d;--ink:#f0f2f5;--mute:#a6adba;--rule:#2d323b;--link:#9db8ff;--red:#ff9d94;--green:#63cfa6;--hero:#1b1f26;--c1:#565a62;--c2:#ffd445}}
@@ -42,7 +46,7 @@ main{gap:18px;min-height:60vh}h2{font-size:clamp(28px,6vw,36px)}h2+p{margin-top:
 .play{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#14171ccc;display:grid;place-items:center}.play::after{content:"";border:solid transparent;border-width:10px 0 10px 16px;border-left-color:#fff;margin-left:4px}
 .vids{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}.vids button{padding:0;width:100%;overflow:hidden;border-radius:12px;text-align:start;display:block}.vids .cap{padding:9px 14px 11px;font-size:16px;font-weight:600}
 .pics{gap:6px;grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}@media(min-width:600px){.pics{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}}.pics button{padding:0;border:0;border-radius:8px;overflow:hidden;width:100%;aspect-ratio:1;display:block;background:var(--soft)}.pics img{width:100%;height:100%;object-fit:cover;display:block}
-.back{color:var(--link);font-weight:600;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+.sm,.lg{white-space:nowrap}.back{color:var(--link);font-weight:600;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--rule);background:var(--card);border-radius:10px;padding:0 18px;font-weight:600;color:inherit;text-decoration:none}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 dialog{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#0b0d10;color:#fff}dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
@@ -50,12 +54,29 @@ dialog::backdrop{background:#0b0d10}dialog button{background:#22262d;border-colo
 #vTop,#vNav{display:flex;align-items:center;gap:10px;padding:10px 14px;justify-content:space-between}#vTop p{font-weight:600}#vNav{justify-content:center}#vNav button{min-width:120px}
 #stage{display:grid;place-items:center;overflow:hidden;position:relative}#stage img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain}#stage iframe{border:0;width:min(100%,calc((100dvh - 150px)*16/9));aspect-ratio:16/9;background:#000}
 footer{text-align:center;padding-bottom:36px}footer a{color:var(--mute);display:inline-flex;min-height:44px;align-items:center;padding:0 14px;text-underline-offset:4px}
+button,a,summary,label{touch-action:manipulation}button,.game,.chips span{-webkit-tap-highlight-color:transparent}button:not(:disabled):active,.game:active{opacity:.75}
+.top nav svg{display:none}
+/* phones: the two pages sit at the bottom, near the thumb */
+@media(max-width:599px){
+.top .wrap{flex-wrap:nowrap;padding-block:6px}.top h1{font-size:19px;white-space:nowrap}#theme{border:0;padding:0 11px;margin-inline-end:-8px}#theme span{display:none}
+.top nav{position:fixed;left:0;right:0;bottom:0;z-index:4;background:#14171c;border-top:1px solid #2d323b;padding:5px 12px calc(5px + env(safe-area-inset-bottom));gap:8px}
+.top nav a{flex-direction:column;gap:1px;min-height:52px;font-size:13px;line-height:1.2}.top nav svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.top nav a[aria-current]{background:none;color:#fff;box-shadow:inset 0 3px 0 -0.5px var(--sun);border-radius:0}.top nav a:not([aria-current]){color:#a6adba}
+body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}body.typing .top nav{display:none}body.typing{padding-bottom:0}
+main{padding-block:12px 14px;gap:10px}.wrap{padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right))}
+footer{padding-bottom:10px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cap,.vids .cap{padding:8px 10px 10px;font-size:16px}.cap small{font-size:14px}.play{width:42px;height:42px;margin:-21px 0 0 -21px}.play::after{border-width:8px 0 8px 13px}
+.pics{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.chips{margin-inline:-14px;padding-inline:14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips a{padding:0 15px;min-height:44px}.big{font-size:22px}.sec{gap:8px}.lg{display:none}
+#vNav{padding-bottom:calc(10px + env(safe-area-inset-bottom))}#vNav button{flex:1}
+}
+@media(min-width:600px){.sm{display:none}.some li:nth-child(4){display:none}}
+@media(max-height:480px){#vTop,#vNav{padding-block:4px}#vNav button,#vTop button{min-height:44px}#stage iframe{width:min(100%,calc((100vh - 110px)*16/9))}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"><h1>Dodge Street Spikers</h1>
-<button id="theme" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></g><path class="moon" d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"/></svg><span></span></button><nav aria-label="Pages"><a href="../join/">Sign up</a><a href="../gallery/" aria-current="page">Gallery</a></nav></div></header>
+<button id="theme" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></g><path class="moon" d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"/></svg><span></span></button><nav aria-label="Pages"><a href="../join/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4M9 15l2 2 4-4"/></svg>Sign up</a><a href="../gallery/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.7"/><path d="m4 17.5 5-4.5 3.5 3 3-2.5 4.5 4"/></svg>Gallery</a></nav></div></header>
 <main class="wrap" id="page"><h2>Gallery</h2><p class="mute" id="wait">Opening…</p></main>
 <footer><a href="../admin/">Admin</a></footer>
 <dialog id="view" aria-label="Photo or video"><div id="vTop"><p id="vT"></p><button id="vX">Close</button></div><div id="stage"></div><div id="vNav"><button id="vP">Previous</button><button id="vN">Next</button></div></dialog>
@@ -69,18 +90,18 @@ const pic=(id,w)=>`https://lh3.googleusercontent.com/d/${esc(id)}=w${w}`,thumb=i
 document.addEventListener('error',e=>{const i=e.target;if(i.dataset?.pic&&!i._2){i._2=1;i.src=`https://drive.google.com/thumbnail?id=${i.dataset.pic}&sz=w${i.dataset.w||600}`}},true);
 let G=null;const at=()=>location.hash.slice(1),day=()=>G.days.find(x=>x.d===at()),event_=()=>G.events.find(x=>x.i===at());
 let admin=false;try{admin=!!localStorage.getItem('fh2-admin-code')}catch{}
-const long=d=>fmt(d,{weekday:'long',month:'long',day:'numeric'});
-const card=(href,img,title,small)=>`<li><a class="game" href="#${esc(href)}"><span class="shot">${img}</span><span class="cap">${esc(title)}<small>${esc(small)}</small></span></a></li>`;
+const long=d=>`<span class="lg">${fmt(d,{weekday:'long',month:'long',day:'numeric'})}</span><span class="sm">${fmt(d,{weekday:'short',month:'short',day:'numeric'})}</span>`;
+const card=(href,img,title,small)=>`<li><a class="game" href="#${esc(href)}"><span class="shot">${img}</span><span class="cap">${title}<small>${esc(small)}</small></span></a></li>`;
 const cover=(f,w)=>`<img src="${pic(f[0],w)}" data-pic="${esc(f[0])}" data-w="${w}" alt="" loading="lazy">`;
 const pics=l=>`<ul class="grid pics">${l.map((f,i)=>`<li><button data-f="${i}" aria-label="Open photo ${i+1}">${cover(f,400)}</button></li>`).join('')}</ul>`;
 const byMonth=(l,html)=>{const M=new Map();l.forEach(d=>{const k=fmt(d.d,{month:'long',year:'numeric'});M.set(k,[...(M.get(k)||[]),d])});return[...M].map(([m,x])=>`<section class="month"><h3>${m}</h3><ul class="grid">${x.map(html).join('')}</ul></section>`).join('')};
-const gameCard=d=>card(d.d,cover(d.f[0],600),long(d.d),both(d)),eventCard=e=>card(e.i,cover(e.f[0],600),e.n,(e.d?full(e.d)+', ':'')+many(e.f.length,'photo')),videoCard=d=>card(d.d,`<img src="${thumb(d.v[0][0])}" alt="" loading="lazy"><span class="play"></span>`,long(d.d),many(d.v.length,'video'));
+const gameCard=d=>card(d.d,cover(d.f[0],600),long(d.d),both(d)),eventCard=e=>card(e.i,cover(e.f[0],600),esc(e.n),(e.d?full(e.d)+', ':'')+many(e.f.length,'photo')),videoCard=d=>card(d.d,`<img src="${thumb(d.v[0][0])}" alt="" loading="lazy"><span class="play"></span>`,long(d.d),many(d.v.length,'video'));
 /* the four parts of the gallery; a part with nothing in it yet stays hidden */
 const parts=()=>{const games=G.days.filter(d=>d.f.length),videos=G.days.filter(d=>d.v.length),n=videos.reduce((a,d)=>a+d.v.length,G.other.length);return[
-  {k:'games',t:'Games',l:games,all:'See all games',some:()=>`<ul class="grid">${games.slice(0,3).map(gameCard).join('')}</ul>`,full:()=>byMonth(games,gameCard)},
-  {k:'events',t:'Events',l:G.events,all:'See all events',some:()=>`<ul class="grid">${G.events.slice(0,3).map(eventCard).join('')}</ul>`,full:()=>`<ul class="grid">${G.events.map(eventCard).join('')}</ul>`},
-  {k:'jerseys',t:'Jerseys',l:G.jerseys,all:'See all jerseys',max:5,some:()=>pics(G.jerseys.slice(0,5)),full:()=>pics(G.jerseys)},
-  {k:'videos',t:'Videos',l:videos,all:`See all ${many(n,'video')}`,some:()=>`<ul class="grid">${videos.slice(0,3).map(videoCard).join('')}</ul>`,full:()=>byMonth(videos,videoCard)+(G.other.length?`<section class="month"><h3>Other videos</h3>${vids(G.other,v=>v[1])}</section>`:''),yt:1},
+  {k:'games',t:'Games',l:games,all:'See all games',some:()=>`<ul class="grid some">${games.slice(0,4).map(gameCard).join('')}</ul>`,full:()=>byMonth(games,gameCard)},
+  {k:'events',t:'Events',l:G.events,all:'See all events',some:()=>`<ul class="grid some">${G.events.slice(0,4).map(eventCard).join('')}</ul>`,full:()=>`<ul class="grid">${G.events.map(eventCard).join('')}</ul>`},
+  {k:'jerseys',t:'Jerseys',l:G.jerseys,all:'See all jerseys',max:6,some:()=>pics(G.jerseys.slice(0,6)),full:()=>pics(G.jerseys)},
+  {k:'videos',t:'Videos',l:videos,all:`See all ${many(n,'video')}`,some:()=>`<ul class="grid some">${videos.slice(0,4).map(videoCard).join('')}</ul>`,full:()=>byMonth(videos,videoCard)+(G.other.length?`<section class="month"><h3>Other videos</h3>${vids(G.other,v=>v[1])}</section>`:''),yt:1},
 ].filter(x=>x.l.length)};
 const ytB=()=>G.yt?`<a class="btn" href="https://www.youtube.com/playlist?list=${encodeURIComponent(G.yt)}" target="_blank" rel="noopener">Open on YouTube</a>`:'';
 const chips=(P,on)=>`<nav class="chips" aria-label="Gallery">${[{k:'',t:'All'},...P].map(x=>`<a href="#${x.k}" ${x.k===on?'aria-current="page"':''}>${x.t}</a>`).join('')}</nav>`;
