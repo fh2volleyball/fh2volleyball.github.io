@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dodge Street Spikers</title>
+<meta name="description" content="Tap your name to join the next volleyball game.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Dodge Street Spikers">
+<meta property="og:description" content="Tap your name to join the next volleyball game. No login.">
+<meta property="og:image" content="https://fh2volleyball.github.io/preview.png">
+<meta property="og:url" content="https://fh2volleyball.github.io/join">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317181a'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23ffd445'/%3E%3Cpath d='M32 32V12M32 32 15 42M32 32l17 10M22 15c-3 9 0 15 10 17M50 24c-9-2-15 1-18 8M30 52c6-7 7-13 2-20' fill='none' stroke='%2317181a' stroke-width='2.5'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{const t=localStorage.getItem("fh2-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch{}</script>
+<script src="../config.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--blue:#1f4fd8;--sun:#e6b93a;--bg:#f5f6f8;--card:#fff;--soft:#eceef2;--ink:#14171c;--mute:#5a6170;--rule:#dfe2e8;--link:#1f4fd8;--red:#b3342c;--green:#1b7354;--hero:#14171c;--c1:#b9bec6;--c2:#7ea2f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1114;--card:#181b20;--soft:#22262d;--ink:#f0f2f5;--mute:#a6adba;--rule:#2d323b;--link:#9db8ff;--red:#ff9d94;--green:#63cfa6;--hero:#1b1f26;--c1:#565a62;--c2:#ffd445}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1114;--card:#181b20;--soft:#22262d;--ink:#f0f2f5;--mute:#a6adba;--rule:#2d323b;--link:#9db8ff;--red:#ff9d94;--green:#63cfa6;--hero:#1b1f26;--c1:#565a62;--c2:#ffd445}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.2;margin:0;letter-spacing:-.01em}p{margin:0}[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:50px;border:1px solid var(--rule);background:var(--card);border-radius:10px;padding:0 18px;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+input,select{font-size:18px;min-height:54px;width:100%;border:1px solid var(--c1);background:var(--card);border-radius:10px;padding:9px 14px}
+:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+.wrap{max-width:620px;margin:0 auto;padding-inline:16px}.mute{color:var(--mute)}
+.top{background:#14171c;color:#fff}.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}.top h1{font-size:20px;flex:1}
+#theme{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 12px;background:none;border-color:#4a4e55;color:#fff;font-size:15px}
+#theme .sun,#theme .moon{display:none}#theme[data-to=light] .sun,#theme[data-to=dark] .moon{display:inline}.top :focus-visible{outline-color:#ffd445}
+.top .wrap{flex-wrap:wrap;gap:8px 12px}.top nav{display:flex;gap:4px;order:3;flex:1 0 100%}.top nav a{flex:1;white-space:nowrap;color:#d3d6db;text-decoration:none;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-weight:600}.top nav a[aria-current]{background:#fff;color:#17181a}@media(min-width:600px){.top nav{order:0;flex:none}.top nav a{padding:0 14px}}
+main{padding-block:16px 24px;display:grid;gap:12px}
+.hero{position:relative;overflow:hidden;background:var(--hero);color:#fff;border-radius:16px;padding:24px 22px;display:grid;gap:14px}
+.hero h2{font-size:clamp(28px,8vw,38px);line-height:1.1}.hero p{color:#c3c8d1}.hero div p{margin-top:5px}.hero>*{position:relative}
+.hero .lines{position:absolute;right:-150px;top:50%;width:330px;translate:0 -50%;rotate:-14deg;opacity:.13}
+.hero b{font-size:27px;line-height:1.1;color:#fff;margin-inline-end:7px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px;display:grid;gap:14px}
+.card h3{font-size:23px}.card h4{font-size:17px;margin:0;font-weight:600}
+.times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.times button{min-height:64px;padding:0 4px;font-size:20px;font-weight:700}
+.times.go button{background:var(--blue);border-color:var(--blue);color:#fff}
+.times button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.link{border:0;background:none;color:var(--link);text-decoration:underline;text-underline-offset:4px;padding:0;min-height:44px;justify-self:start;text-align:start}
+.res{list-style:none;margin:0;padding:0}.res li+li{border-top:1px solid var(--rule)}
+.res button{width:100%;border:0;border-radius:0;background:none;text-align:start;min-height:56px;padding:6px 2px;font-size:18px;display:flex;align-items:center;gap:12px}
+.res button::after{content:"›";margin-inline-start:auto;color:var(--mute);font-size:22px}
+.err{color:var(--red);font-weight:600}.err:empty{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}.chips legend,.lab{font-weight:600;font-size:16px;padding:0;margin-bottom:7px}
+.chips label{position:relative;display:block}
+.chips input{position:absolute;top:0;left:0;opacity:0;min-height:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:48px;padding:0 16px;border:1px solid var(--c1);border-radius:10px;font-weight:500}
+.chips :checked+span{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}.chips :focus-visible+span{outline:3px solid var(--c2);outline-offset:2px}
+.fr{display:flex;align-items:center;gap:10px;border-top:1px solid var(--rule);padding-top:10px}.fr span{flex:1}.fr button{min-height:44px;padding:0 14px}
+.grp{border-top:1px solid var(--rule);padding-top:12px}.grp h4{display:flex;justify-content:space-between}.grp h4 span{color:var(--mute);font-weight:500}
+.names{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 16px;overflow-wrap:anywhere}.names small{display:block;font-size:15px;font-weight:400;color:var(--mute);line-height:1.25}.names{gap:9px 16px}.save{background:var(--blue);border-color:var(--blue);color:#fff}.names .me{font-weight:700;color:var(--link)}
+.team{border-radius:12px;overflow:hidden;border:1px solid var(--rule)}.team h4{background:var(--c);color:#fff;padding:9px 14px;font-weight:700;display:flex;justify-content:space-between}
+.team ul{list-style:none;margin:0;padding:4px 14px}.team li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-weight:600}.team li+li{border-top:1px solid var(--rule)}.team li span{color:var(--mute);font-weight:500}.team .me{color:var(--link)}.team .vol{color:var(--red);font-size:15px;letter-spacing:.02em}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+table{border-collapse:collapse;width:100%;font-size:16px}td,th{border-top:1px solid var(--rule);padding:8px 4px;text-align:start;font-weight:500}th{color:var(--mute);width:5.2em}
+.days{display:flex;gap:8px;overflow-x:auto}.days button{flex:1;white-space:nowrap}.days button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+footer{text-align:center;padding-bottom:36px}footer a{color:var(--mute);display:inline-flex;min-height:44px;align-items:center;padding:0 14px;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>Dodge Street Spikers</h1>
+<button id="theme" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></g><path class="moon" d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"/></svg><span></span></button><nav aria-label="Pages"><a href="../join/" aria-current="page">Sign up</a><a href="../gallery/">Gallery</a></nav></div></header>
+<main class="wrap">
+  <div class="days" id="days" role="group" aria-label="Games this week" hidden></div>
+  <section class="hero"><svg class="lines" viewBox="0 0 364 184" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M2 2h360v180H2ZM122 2v180M242 2v180"/><path d="M182-12v208" stroke-width="6"/></svg>
+    <div><h2 id="gTitle">Next game</h2><p id="gSub">Opening…</p></div><p id="gCount" hidden></p></section>
+  <section class="card" id="teams" hidden></section>
+  <section class="card" id="you" aria-live="polite" hidden></section>
+  <section class="card" id="who" hidden></section>
+</main>
+<footer><a href="../admin/">Admin</a></footer>
+<script>
+{
+const API=window.CLUB?.api||'',$=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const POS=['Setter','Middle','Open','Opposite','Libero'],LEV=['Beginner','Intermediate','Advanced'],COL=['#1f3f7a','#7d2b30','#1f5b47','#7a5a16','#4a3b78','#2f5d6b','#4b525e','#74305a'];
+const LINE={2:'12',3:'12 23 13',4:'12 34 13 24 14 23',5:'12 34 15 24 35 14 25 13 23 45',6:'12 34 56 13 46 25 14 26 35 15 24 36 45 23 16'};
+const D=s=>new Date(s+'T00:00:00Z'),fmt=(s,o)=>D(s).toLocaleDateString('en-US',{timeZone:'UTC',...o}),full=s=>fmt(s,{weekday:'long',month:'long',day:'numeric'}),md=s=>fmt(s,{month:'short',day:'numeric'});
+const hr=h=>h===12?'12NN':(h%12||12)+(h<12?'AM':'PM'),list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+
+/* The phone remembers its own random id and the player's name. There is no account. */
+let dev=store.get('dss-phone');if(!dev){dev=[...crypto.getRandomValues(new Uint8Array(20))].map(b=>b.toString(16).padStart(2,'0')).join('');store.set('dss-phone',dev)}
+let me=store.get('dss-me'),pub=null,day=null;
+/* view: what the card asks for. who: 'me' or 'friend'. */
+let view={k:'home'},busy=false,err='';
+
+const limit=ms=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
+async function call(o){
+  const r=await fetch(API,{method:'POST',body:JSON.stringify({...o,dev}),signal:limit(45000)}),j=await r.json();
+  if(j.ok)return j;throw Object.assign(new Error(j.msg),{err:j.err});
+}
+const take=p=>{pub=p;store.set('dss-last',p);for(const g of p.games){const m=mine(g);if(m&&m.n!==me.n){me={...me,n:m.n};store.set('dss-me',me)}}draw()};
+async function load(){
+  try{take(await call({a:'pub',i:me?.i}))}
+  catch(e){if(!pub){$('gSub').innerHTML='Can’t connect. Check your internet. <button id="again" style="margin-top:10px">Try again</button>';$('again').onclick=()=>{$('gSub').textContent='Opening…';load()}}}
+}
+const game=()=>pub?.games.find(g=>g.id===day)||pub?.games[0];
+const mine=g=>me&&g.list.find(p=>p.i===me.i);
+const first=n=>n.split(' ')[0];
+
+/* ---------- drawing ---------- */
+function put(el,html){if(el._h!==html){el.innerHTML=el._h=html;return true}}
+function draw(){
+  const g=game(),d=$('days');
+  if(!g){$('gTitle').textContent='No game yet';$('gSub').textContent='Check the GC for the next game day.';for(const x of['you','who','teams','gCount','days'])$(x).hidden=true;return}
+  d.hidden=pub.games.length<2;put(d,pub.games.map(x=>`<button data-day="${x.id}" aria-pressed="${x===g}">${fmt(x.date,{weekday:'short',month:'short',day:'numeric'})}</button>`).join(''));
+  $('gTitle').textContent=(g.date===pub.today?'Today, ':'')+full(g.date);
+  const off=pub.off.filter(o=>o.date<g.date);
+  put($('gSub'),`${hr(g.from)} to ${hr(g.end)}${g.place?', '+esc(g.place):''}${off.length?`<br>No game on ${esc(list(off.map(o=>md(o.date)+(o.note?` (${o.note})`:''))))}`:''}`);
+  const n=g.list.length,T=Math.floor(n/pub.size),need=pub.size*(Math.max(T,1)+1)-n;
+  $('gCount').hidden=false;put($('gCount'),`<b>${n}</b>${n===1?'player':'players'} in${g.lock||g.teams?'':n<pub.size*2?`, ${pub.size*2-n} more for 2 teams`:`, ${need} more for ${T+1} teams`}`);
+  drawTeams(g);drawYou(g);drawWho(g);
+}
+function drawWho(g){
+  $('who').hidden=!g.list.length;
+  const h=[...new Set(g.list.map(p=>p.t))].sort((a,b)=>a-b);
+  put($('who'),`<h3>Who’s in</h3>${h.map(t=>{const l=g.list.filter(p=>p.t===t);return`<div class="grp"><h4>${hr(t)} <span>${l.length}</span></h4><ul class="names">${l.map(p=>`<li class="${me&&p.i===me.i?'me':''}">${esc(p.n)}<small>${esc(posText(p.p))}</small></li>`).join('')}</ul></div>`}).join('')}`);
+}
+function drawTeams(g){
+  const el=$('teams');el.hidden=!g.teams;if(!g.teams)return;
+  const at=me?g.teams.findIndex(t=>t.some(x=>x.i===me.i)):-1,all=me?g.teams.map((t,k)=>t.some(x=>x.i===me.i)?k+1:0).filter(Boolean):[],T=g.teams.length,order=g.teams.map((t,k)=>k).sort((a,b)=>(b===at)-(a===at)||a-b);
+  const L=LINE[T]?LINE[T].split(' '):[],R=[];for(let i=0;i<L.length;i+=3)R.push(L.slice(i,i+3));
+  put(el,`<h3>${all.length?`You’re on Team ${list(all)}`:'The teams are out'}</h3><div class="teams">${order.map(k=>`<div class="team" style="--c:${COL[k%8]}"><h4>Team ${k+1}${all.includes(k+1)?'<span>Your team</span>':''}</h4><ul>${g.teams[k].map(x=>`<li class="${x.i?me&&x.i===me.i?'me':'':'vol'}">${x.i?esc(x.n):'VOLUNTEER'}<span>${esc(x.r==='Extra'?'Sub':x.r)}</span></li>`).join('')}</ul></div>`).join('')}</div>${R.length?`<div><h4 style="margin-bottom:6px">Game lineup</h4><table>${R.map((q,i)=>`<tr><th>Round ${i+1}</th>${[0,1,2].map(k=>`<td>${q[k]?q[k][0]+' vs '+q[k][1]:''}</td>`).join('')}</tr>`).join('')}</table></div>`:''}`);
+}
+/* position and level: asked once on each phone, then one tap a week */
+const saved=()=>pub?.me&&me&&pub.me.i===me.i?pub.me:null;
+const posText=p=>p?p.split('/').join(', '):'Any position';
+const about=whose=>`<fieldset class="chips" id="np"><legend>${whose} position</legend>${[...POS,'Any'].map(p=>`<label><input type="checkbox" value="${p}"><span>${p==='Any'?'Any position':p}</span></label>`).join('')}</fieldset>
+    <fieldset class="chips" id="nl"><legend>${whose} level</legend>${LEV.map(p=>`<label><input type="radio" name="lv" value="${p}"><span>${p}</span></label>`).join('')}</fieldset>`;
+const refill=el=>{(view.pos||[]).forEach(p=>el.querySelector(`#np [value="${p}"]`).checked=true);if(view.l)el.querySelector(`#nl [value="${view.l}"]`).checked=true};
+const lacks=()=>!(view.pos||[]).length?'Choose a position, or tap Any position.':!view.l?'Choose a level.':'';
+/* start from what the club already has */
+const prefill=()=>{const s=saved();if(s&&!view.pos){view.pos=s.pos?s.pos.split('/'):me.ok?['Any']:[];view.l=s.l}};
+const summary=()=>{const s=saved();return s?`<div class="fr"><span><b>${esc(posText(s.pos))}</b><br><span class="mute">${esc(s.l||'No level yet')}${s.fx?', set by an admin':''}</span></span>${s.fx?'':'<button data-go="edit">Change</button>'}</div>`:''};
+const times=(g,cls,act,on)=>`<div class="times ${cls}" role="group" aria-label="Time">${[g.start-1,g.start,g.start+1].map(t=>`<button data-${act}="${t}" ${on===undefined?'':`aria-pressed="${on===t}"`} ${busy?'disabled':''}>${busy===act+t?'Saving…':hr(t)}</button>`).join('')}</div>`;
+const alertBox=()=>`<p class="err" role="alert">${esc(err)}</p>`;
+const asks=s=>!!s&&!s.fx&&!me.ok;
+function drawYou(g){
+  const el=$('you');el.hidden=false;const v=view,fr=v.who==='friend';let h='';
+  if(g.lock){const m=mine(g);view={k:'home'};return void put(el,`<h3>${m?`You’re in at ${hr(m.t)}, ${esc(first(me.n))}`:'Sign-ups are closed'}</h3><p class="mute">${m?'Sign-ups are closed. If you can’t come, message an admin.':'Message an admin if you still want to play.'}</p>${me?'':'<button class="link" data-go="find">Find my name</button>'}`)}
+  if(v.k==='find'||(v.k==='home'&&!me)){
+    h=`<h3>${fr?'Who are you bringing?':'What’s your name?'}</h3><div><input id="q" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="${fr?'Type their name':'Type your name'}" aria-label="${fr?'Friend’s name':'Your name'}"></div><div id="res" aria-live="polite"></div>${alertBox()}<button data-new="1">${fr?'They’re new, add them':'I’m new, add me'}</button>${me?'<button class="link" data-go="home">Go back</button>':''}`;
+    if(put(el,h)){$('q').value=v.q||'';if(v.focus)$('q').focus();results()}
+    return;
+  }
+  if(v.k==='new'){
+    h=`<h3>${fr?'Add your friend':'Nice to meet you!'}</h3><label><span class="lab" style="display:block">First and last name</span><input id="nn" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40"></label>
+    ${about(fr?'Their':'Your')}
+    <div><p class="lab">Tap ${fr?'their':'your'} time to join</p>${times(g,'go','add')}</div>${alertBox()}<button class="link" data-go="find">Go back</button>`;
+    if(put(el,h)){$('nn').value=v.n||'';refill(el)}
+    return;
+  }
+  if(v.k==='like')h=`<h3>${fr?'Is this your friend?':'Is this you?'}</h3><p class="mute">We already have ${v.like.length>1?'names':'a name'} like that. Tap it if it’s ${fr?'them':'you'}.</p><ul class="res">${v.like.map(p=>`<li><button data-same="${esc(p.i)}" ${busy?'disabled':''}>${esc(p.n)}</button></li>`).join('')}</ul>${alertBox()}<button data-sure="1" ${busy?'disabled':''}>${busy==='sure'?'Saving…':`No, ${esc(v.n)} is new`}</button><button class="link" data-go="new">Go back</button>`;
+  else if(v.k==='ftime')h=`<h3>What time is ${esc(first(v.n))} coming?</h3>${times(g,'go','ft')}${alertBox()}<button class="link" data-go="find">Go back</button>`;
+  else if(v.k==='edit'){prefill();h=`<h3>Your position and level</h3>${about('Your')}${alertBox()}<div class="acts"><button class="save" data-save="1" ${busy?'disabled':''}>${busy==='save'?'Saving…':'Save'}</button><button data-go="home">Cancel</button></div>`;if(put(el,h))refill(el);return}
+  else if(v.k==='bye')h=`<h3>You can’t come anymore?</h3><p class="mute">Your name will be removed from the list. You can join again later.</p>${alertBox()}<div class="acts"><button data-out="${esc(me.i)}" ${busy?'disabled':''} style="color:var(--red)">${busy==='out'?'Saving…':'Yes, take me off'}</button><button data-go="home">No, I’m still in</button></div>`;
+  else{
+    const m=mine(g),fs=g.list.filter(p=>p.m&&p.i!==me.i),fh=fs.map(p=>`<div class="fr"><span><b>${esc(p.n)}</b><br><span class="mute">You added them, ${hr(p.t)}</span></span><button data-out="${esc(p.i)}" ${busy?'disabled':''}>${busy==='out'+p.i?'Saving…':'Remove'}</button></div>`).join('');
+    if(m?.m)h=`<h3>You’re in, ${esc(first(me.n))}!</h3><div><p class="lab">Your time. Tap to change it.</p>${times(g,'','t',m.t)}</div>${summary()}${fh}${alertBox()}<div class="acts"><button data-go="friend">Bring a friend</button><button data-go="bye">I can’t come anymore</button></div>`;
+    else{
+      const s=saved(),ask=asks(s);if(ask)prefill();
+      h=`<h3>${m?`You’re on the list, ${esc(first(me.n))}`:`Are you in, ${esc(first(me.n))}?`}</h3>${m?`<p>Someone added you at ${hr(m.t)}.</p>`:''}${!s?'<p class="mute">Opening your details…</p>':`${ask?about('Your'):summary()}<div><p class="lab">${m?'Tap your time to confirm':'Tap the time you’ll arrive to join'}</p>${times(g,'go','t')}</div>`}${fh}${alertBox()}<button class="link" data-go="find">Not ${esc(first(me.n))}? Change the name</button>`;
+      if(put(el,h)&&ask)refill(el);return;
+    }
+  }
+  put(el,h);
+}
+
+/* ---------- finding a name: asks the Sheet once for the first two letters, then filters here ---------- */
+let pool={k:'',l:[]},wait=0,asking=0;
+const hits=(q,l)=>{const w=norm(q).split(' ');return l.filter(p=>{const h=p.k.split(' ');return w.every(x=>h.some(y=>y.startsWith(x)))})};
+function results(){
+  const el=$('res');if(!el)return;const q=norm($('q').value),k=q.slice(0,2);
+  if(k.replace(/ /g,'').length<2)return void put(el,'<p class="mute">Type the first letters, then tap your name.</p>');
+  let l=pool.k===k||pool.k===q?pool.k===q?pool.l:hits(q,pool.l):null;
+  if(l&&!l.length&&q.length>3&&pool.k!==q)l=null;
+  if(!l){put(el,'<p class="mute">Searching…</p>');clearTimeout(wait);wait=setTimeout(()=>ask(pool.k===k?q:k),200);return}
+  const g=game(),fr=view.who==='friend',s=l.filter(p=>!fr||!g.list.some(x=>x.i===p.i)).slice(0,8);
+  put(el,s.length?`<ul class="res">${s.map(p=>`<li><button data-pick="${esc(p.i)}" data-n="${esc(p.n)}">${esc(p.n)}</button></li>`).join('')}</ul>${l.length>8?'<p class="mute">Keep typing to see fewer names.</p>':''}`:`<p>${fr&&l.length?'They’re already on the list.':'No name matches that. New here? Tap the button below.'}</p>`);
+}
+async function ask(k){
+  const n=++asking;
+  try{const r=await call({a:'find',q:k});if(n!==asking)return;pool={k,l:r.list};results()}
+  catch{if(n===asking&&$('res'))put($('res'),'<p class="err">Can’t search right now. Check your internet, then type again.</p>')}
+}
+
+/* ---------- actions ---------- */
+async function act(mark,o,done){
+  if(busy)return;busy=mark;err='';draw();
+  try{const r=await call({g:game().id,...o});busy=false;if(r.like){view={...view,k:'like',like:r.like,t:o.t};return draw()}done(r);take(r.pub)}
+  catch(e){busy=false;err=e.err?e.message:'That didn’t save. Check your internet, then try again.';if(e.err==='who'){me=null;store.set('dss-me',null);pool={k:'',l:[]};view={k:'find',who:'me'}}if(e.err==='closed'){view={k:'home'};load()}draw()}
+}
+const iAm=(r,ok)=>{me={i:r.i,n:r.n,...(ok?{ok:1}:{})};store.set('dss-me',me)};
+const joined=r=>{if(view.who!=='friend')iAm(r,1);view={k:'home'};pool={k:'',l:[]}};
+const by=()=>view.who==='friend'?{by:me.i}:{};
+$('you').oninput=e=>{if(e.target.id==='q'){view.q=e.target.value;err='';results()}else if($('np')){if(e.target.closest('#np')&&e.target.checked){const any=e.target.value==='Any';$('np').querySelectorAll('input').forEach(x=>{if(x!==e.target&&(any||x.value==='Any'))x.checked=false})}read()}};
+const read=()=>{if($('nn'))view.n=$('nn').value;view.pos=[...document.querySelectorAll('#np :checked')].map(x=>x.value);view.l=document.querySelector('#nl :checked')?.value||''};
+$('you').onclick=e=>{
+  const b=e.target.closest('button');if(!b||busy)return;const d=b.dataset;
+  if(d.go){err='';view=d.go==='friend'?{k:'find',who:'friend',focus:1}:d.go==='find'?{k:'find',who:view.who||'me',q:view.q||view.n||'',focus:1}:d.go==='new'?{...view,k:'new'}:{k:d.go};$('you')._h='';return draw()}
+  if(d.pick){err='';if(view.who==='friend')view={...view,k:'ftime',i:d.pick,n:d.n};else{iAm({i:d.pick,n:d.n});view={k:'home'};draw();return load()}return draw()}
+  if(d.new){err='';const q=$('q').value.trim();view={k:'new',who:view.who||'me',q,n:q.replace(/(^|\s)\S/g,c=>c.toUpperCase())};return draw()}
+  if(d.t){
+    const say=asks(saved())&&!mine(game())?.m;if(say&&lacks()){err=lacks();return draw()}
+    return act('t'+d.t,{a:'join',i:me.i,t:+d.t,...(say?{pos:view.pos,l:view.l}:{})},()=>{iAm(me,1);view={k:'home'}});
+  }
+  if(d.save){if(lacks()){err=lacks();return draw()}return act('save',{a:'me',i:me.i,pos:view.pos,l:view.l},()=>{iAm(me,1);view={k:'home'}})}
+  if(d.ft)return act('ft'+d.ft,{a:'join',i:view.i,t:+d.ft,...by()},joined);
+  if(d.add){
+    read();const bad=norm(view.n).length<2?'Type the first and last name.':lacks();
+    if(bad){err=bad;draw();if(norm(view.n).length<2)$('nn').focus();return}
+    return act('add'+d.add,{a:'join',n:view.n,pos:view.pos,l:view.l,t:+d.add,...by()},joined);
+  }
+  if(d.same)return act('same',{a:'join',i:d.same,t:view.t,...by()},joined);
+  if(d.sure)return act('sure',{a:'join',n:view.n,pos:view.pos,l:view.l,t:view.t,sure:1,...by()},joined);
+  if(d.out)return act(d.out===me.i?'out':'out'+d.out,{a:'cancel',i:d.out,me:me.i},()=>{view={k:'home'}});
+};
+$('you').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='q'){e.preventDefault();const b=$('res').querySelectorAll('[data-pick]');if(b.length===1)b[0].click()}};
+$('days').onclick=e=>{const x=e.target.dataset.day;if(x){day=x;err='';view={k:'home'};draw()}};
+
+/* ---------- dark and light mode, shared with the admin page ---------- */
+const sys=matchMedia('(prefers-color-scheme:dark)'),root=document.documentElement,isDark=()=>root.dataset.theme?root.dataset.theme==='dark':sys.matches;
+function theme(){const to=isDark()?'light':'dark',b=$('theme');b.dataset.to=to;b.lastElementChild.textContent=to==='light'?'Light':'Dark';b.setAttribute('aria-label','Switch to '+to+' mode')}
+$('theme').onclick=()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('fh2-theme',t)}catch{}theme()};
+sys.addEventListener('change',theme);theme();
+
+/* ---------- start ---------- */
+if(!API){$('gTitle').textContent='Opening soon';$('gSub').textContent='The sign-up isn’t ready yet. Please use the link in the GC for now.'}
+else{
+  const last=store.get('dss-last'),now=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  if(last?.today===now&&last.games)take(last);
+  load();setInterval(()=>{if(!document.hidden&&!busy)load()},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy)load()});
+}
+}
+</script>
+</body>
+</html>
