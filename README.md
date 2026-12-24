@@ -24,6 +24,6 @@ Weekly volleyball sign-up and team maker. Free: GitHub Pages for the site, a pri
 - **Add an admin:** in the Sheet, **Volleyball > Add an admin**. **Remove one:** delete their row in the Admins tab.
 - **Change the script:** paste the new code, then **Deploy > Manage deployments > Edit > Version: New version > Deploy**. The link stays the same.
 - **Add photos:** `/admin`, then the **Gallery** tab. They're saved in the Drive folder "Dodge Street Spikers photos", and anyone with the link can see them.
-- **Add videos:** put them in the playlist with the game date and part in the title, like "December 18, 2026 | Part 11". The gallery checks about every 3 hours.
+- **Add videos:** put them in the playlist with the game date and part in the title, like "December 18, 2026 | Part 11". The gallery checks about once an hour, when someone opens it.
 - **See who changed what:** the **Changes** tab.
 - Don't edit the hidden **Data** tab. The **Next game** and **Players** tabs are for reading only.
