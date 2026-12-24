@@ -911,11 +911,11 @@ $('gDate').onchange=e=>{if(okDate(e.target.value))save('games/'+sel,{date:e.targ
 $('gStart').onchange=e=>save('games/'+sel,{start:+e.target.value});
 $('gNote').onchange=e=>save('games/'+sel,{note:e.target.value.trim()});
 $('list').onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;const g=game(sel),d=b.dataset,at=sel;
+  const b=e.target.closest('button');if(!b)return;const g=game(sel),d=b.dataset,was=sel;
   if(g.lock){if(d.edit)editP(d.edit);return}
   if(d.edit)return editP(d.edit);
   if(d.time)save('games/'+sel,{in:{[d.time]:{t:(h=>h>=g.start+1?g.start-1:h+1)(at(g.in[d.time],g))}}});
-  if(d.out){const o=g.in[d.out];save('games/'+sel,{in:{[d.out]:null}});toast(nameOf(d.out,g)+' is out.',()=>save('games/'+at,{in:{[d.out]:o}}))}
+  if(d.out){const o=g.in[d.out];save('games/'+sel,{in:{[d.out]:null}});toast(nameOf(d.out,g)+' is out.',()=>save('games/'+was,{in:{[d.out]:o}}))}
 };
 $('pay').onchange=e=>{const i=e.target.dataset.paid;if(i)save('games/'+sel,{in:{[i]:{paid:e.target.checked}}})};
 $('allPaid').onclick=()=>{const g=game(sel),a={},u={},at=sel;inIds(g).forEach(i=>{if(!g.in[i].paid){a[i]={paid:true};u[i]={paid:false}}});save('games/'+sel,{in:a});toast('Everyone is marked paid.',()=>save('games/'+at,{in:u}))};
